@@ -1252,6 +1252,7 @@ public class GuardService extends Service {
         if (t.matches("(?i)^0x[0-9a-f]{40}$")) return "eth_address";
         if (t.matches("(?i)^(1|3)[1-9A-HJ-NP-Za-km-z]{25,34}$")) return "btc_address";
         if (t.matches("(?i)^T[1-9A-HJ-NP-Za-km-z]{25,34}$")) return "tron_address";
+        if (t.matches("^(nano|xrb)_[13][13456789abcdefghijkmnopqrstuwxyz]{59}$")) return "nano_address";
         if (t.matches("(?i)^[A-Za-z0-9+/=_-]{32,}$") && t.split("[.-]").length > 1) return "token_or_key";
         if (t.matches("(?i)^([a-z]+\\s+){5,}[a-z]+$")) return "seed_phrase";
         return "credential_like";
